@@ -76,3 +76,33 @@ npm run build
 ## 工作台使用
 
 移动入口 /desk/index.html。使用 HTTPS 或 localhost 首次在线打开。草稿存于 localStorage，确认的日志存于 IndexedDB。支持定位、离线重开及 JSON 导出，数据按设备及站点保留。
+
+## 树 23 复测依据与现行预警修复
+
+生长监测的预警、生长监测列表面板与风险评估页面共用 `src/business/growth-basis.ts` 的
+**有效测量口径**：状态为「已撤回」的测量（树 23 的 4.0m 误录，growth#6）只作为查误
+历史证据，永不参与最新读数、趋势预警与风险依据；有效测量只剩一次时返回
+`待补信息`（`basisState = '待补信息'`）并列出待补经办。
+
+- 路由 `/growth`：生长监测页内嵌「现行预警 · 有效测量口径」面板
+  （`src/components/GrowthBasisPanel.vue`），可直接凭树 23 有效依据新开未领取风险件。
+- 路由 `/hazard`：风险评估页内嵌依据面板（`src/components/HazardBasisPanel.vue`），
+  展示与生长列表一致的有效测量、未领取风险件领取/确认、四米历史结论撤回留档。
+- 路由 `/growth-recheck`：复测查误处置台（`src/views/GrowthRecheckView.vue`），
+  编排树 23 完整流程，状态持久化在 `ancient-tree-patrol:growth-recheck`：
+  1. 旧班陈守义在 4 米撤回前已领取原编号 `CHECK-23-1201` 的核对任务；
+  2. 新班林晚附来已确认的 8.0m（growth#7）、8.2m（growth#8）两份手机复测读数；
+  3. `submitErrorCheck` 用原编号交查误记录，重复重试幂等不重复建档；
+  4. `linkHazardConclusion` 保证一个查误原编号只能关联一次风险结论
+     （种子四米结论 `RISK-23-002` / hazard#2 已关联并标出撤回、材料保留）；
+  5. `continueWithOriginalClaim`（旧班核清后用真读数继续）或
+     `transferTicketToSuccessor`（原票换给持两份读数的接班人）解除冲突；
+  6. `createHazardFromGrowthBasis` 经 `assertAlertCanDriveHazard` 闸门，
+     拦截仍含撤回四米的旧预警与测量不足场景，新开的 `RISK-23-003` 默认「未领取」；
+     `confirmHazardWithBasis` 确认前校验依据测量无撤回记录；
+  7. `listPendingMeasurementFollowups` / `getReopenStatus` 在掉线重开后
+     仍可查到哪位经办要交查误记录或补真实测量（localStorage 持久化、实时重算）。
+
+核心 API 均从 `src/business/index.ts` 导出；场景规则的可执行验收见
+`frontend/src/__tests__/growth-recheck.test.ts` 与 `ui-smoke.test.ts`。
+

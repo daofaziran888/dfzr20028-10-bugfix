@@ -151,3 +151,35 @@ body main {
   max-width: 620px;
   padding-bottom: max(42px, env(safe-area-inset-bottom));
 }
+.header-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+.header-links a {
+  float: none;
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 40px;
+  line-height: 24px;
+}
+.header-links a.recheck-link {
+  background: var(--accent);
+  color: #fff;
+}
+@media (max-width: 520px) {
+  .header-links {
+    justify-content: flex-start;
+  }
+  .header-links a {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}

@@ -253,3 +253,76 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* ===== 生长复测依据 / 风险依据面板 / 复测查误处置台 ===== */
+.basis-panel { margin: 18px 0 22px; display: flex; flex-direction: column; gap: 12px; }
+.basis-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.basis-head h3, .risk-case-head h4, .basis-card h4, .action-group h4, .followup-card h3 { margin: 0 0 6px; font-size: 15px; color: #163e32; }
+.basis-note { margin: 4px 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+.basis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.basis-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 2px rgb(22 62 50 / 4%); }
+.basis-card.ticket-card, .followup-card { margin-bottom: 14px; }
+.withdrawn-card { border-left: 4px solid #b42318; background: #fffdfc; }
+.basis-card .btn { margin-top: 10px; }
+.muted { color: var(--muted); font-weight: 400; }
+.ok-text { color: #177245; }
+code { background: #eef3ef; border-radius: 4px; padding: 1px 6px; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: #163e32; }
+
+.badge { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; line-height: 1.6; white-space: nowrap; background: #eef2f7; color: #475569; }
+.badge-ok { background: #e3f4ea; color: #177245; }
+.badge-warn, .badge-supplement { background: #fdf0d9; color: #9a6200; }
+.badge-danger, .badge-withdrawn { background: #fde7e4; color: #b42318; }
+.badge-info { background: #e4edf7; color: #1f5fa8; }
+.tag-mobile { display: inline-block; margin-left: 6px; background: #e0f0ec; color: #166554; border-radius: 4px; padding: 0 6px; font-size: 11px; }
+.warning-line { display: block; font-size: 12.5px; color: #9a6200; line-height: 1.6; }
+
+.notice { margin: 10px 0 0; padding: 9px 12px; border-radius: 8px; font-size: 13px; line-height: 1.6; border: 1px solid transparent; }
+.notice.ok { background: #e9f6ee; border-color: #bfe3cd; color: #177245; }
+.notice.error { background: #fdeceb; border-color: #f3c2bd; color: #b42318; }
+.notice.banner { margin: 0 0 14px; }
+
+.data-table.compact th, .data-table.compact td { padding: 7px 9px; font-size: 12.5px; }
+.basis-meta { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 8px 0; }
+.basis-meta dt { font-size: 12px; color: var(--muted); }
+.basis-meta dd { margin: 0; font-size: 13px; line-height: 1.6; }
+.basis-text { max-height: 96px; overflow-y: auto; background: #f6f9f7; border-radius: 6px; padding: 8px; }
+.claim-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 10px; }
+.claim-bar label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); flex: 1 1 200px; }
+.claim-bar input { font: inherit; border: 1px solid #9eafa4; border-radius: 6px; padding: 8px; min-width: 0; }
+.risk-case-head { display: flex; align-items: center; gap: 12px; margin: 6px 0 8px; }
+.basis-cell { max-width: 260px; color: var(--muted); font-size: 12px; }
+.danger-link { color: #b42318; }
+
+.evidence-list { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.evidence-list li { border: 1px dashed #e3b4ae; border-radius: 8px; padding: 8px 10px; background: #fff7f6; font-size: 13px; line-height: 1.7; }
+.historical-item { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background: #fafcfb; }
+.historical-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.historical-basis { font-size: 12.5px; line-height: 1.7; color: #334155; margin: 6px 0; }
+.withdraw-mark { font-size: 12.5px; color: #b42318; background: #fdeceb; border-radius: 6px; padding: 6px 8px; margin: 6px 0 0; }
+
+.recheck-page { display: flex; flex-direction: column; gap: 4px; }
+.ticket-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px; }
+.ticket-head h3 { font-size: 18px; margin-bottom: 6px; }
+.ticket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 12px; }
+.kv-line { font-size: 13px; line-height: 1.7; margin: 3px 0; }
+.supervisor-policy { background: #f3f7f2; border-left: 3px solid #708c70; padding: 6px 10px; border-radius: 0 6px 6px 0; }
+.transfer-line { color: #1f5fa8; }
+.claim-eval { background: #f6f9f7; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 6px 0 14px; }
+.eval-recommendation { font-size: 13.5px; font-weight: 600; color: #163e32; margin: 4px 0 8px; line-height: 1.7; }
+.workflow-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 14px 0; }
+.action-group { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #fbfdfb; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.action-group .btn { margin: 0; }
+.check-record { font-size: 12.5px; line-height: 1.8; background: #eef6f1; border-radius: 8px; padding: 8px 10px; margin: 0; }
+.withdrawn-row td { color: #9a6b66; background: #fdf6f5; }
+.risk-case-mini { margin-top: 14px; }
+.event-log { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px; }
+.event-log summary { cursor: pointer; font-size: 13px; font-weight: 600; color: #344e40; }
+.event-log ol { margin: 10px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.7; color: #334155; }
+.event-log time { color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 11.5px; }
+
+@media (max-width: 720px) {
+  .basis-meta { grid-template-columns: 1fr; }
+  .basis-meta dt { margin-top: 4px; }
+  .workflow-actions { grid-template-columns: 1fr; }
+  .ticket-head { flex-direction: column; }
+}

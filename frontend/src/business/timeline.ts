@@ -1,26 +1,44 @@
 /** 生长监测时间线和导出报告时间线。 */
 import { listRows } from '@/data/local-store'
 import type { EntryRow } from '@/data/types'
+import { isWithdrawnRow, sameTreeCode } from './growth-basis'
 
-interface TimelineEvent {
+export interface TimelineEvent {
   date: string
   type: string
   title: string
   detail: string
+  status?: string
+  /** 已撤回误录在时间线中保留，但明确标记为历史证据 */
+  withdrawn?: boolean
+  rowId?: number
 }
 
-/** 生成树木的生长监测时间线 */
+/** 生成树木的生长监测时间线（已撤回记录保留并标注，不参与现行预警）。 */
 export function getGrowthTimeline(treeCode: string): TimelineEvent[] {
   const records = listRows('growth')
-    .filter((r: EntryRow) => String(r['树木编号']) === treeCode)
-    .sort((a, b) => String(a['测量日期']).localeCompare(String(b['测量日期'])))
+    .filter((r: EntryRow) => sameTreeCode(r['树木编号'], treeCode))
+    .sort((a, b) => {
+      const byDate = String(a['测量日期']).localeCompare(String(b['测量日期']))
+      return byDate !== 0 ? byDate : Number(a.id) - Number(b.id)
+    })
 
-  return records.map((r) => ({
-    date: String(r['测量日期']),
-    type: '生长监测',
-    title: `${treeCode} 生长测量`,
-    detail: `树高:${r['树高']} 胸径:${r['胸径']} 冠幅:${r['冠幅']} 新梢:${r['新梢长度']} 测量员:${r['测量员']}`,
-  }))
+  return records.map((r) => {
+    const withdrawn = isWithdrawnRow(r)
+    const mark = withdrawn ? '【已撤回·误录历史证据】' : ''
+    return {
+      date: String(r['测量日期']),
+      type: '生长监测',
+      title: `${treeCode} 生长测量${withdrawn ? '（已撤回）' : ''}`,
+      detail:
+        `${mark}树高:${r['树高']} 胸径:${r['胸径']} 冠幅:${r['冠幅']} 新梢:${r['新梢长度']} ` +
+        `测量员:${r['测量员']} 状态:${r.status}` +
+        (withdrawn && r['撤回原因'] ? ` 撤回原因:${r['撤回原因']}` : ''),
+      status: String(r.status),
+      withdrawn,
+      rowId: Number(r.id),
+    }
+  })
 }
 
 /** 生成导出报告时间线 */

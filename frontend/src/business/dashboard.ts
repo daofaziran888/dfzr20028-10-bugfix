@@ -1,6 +1,7 @@
 /** 巡查分析看板：统计报告、异常汇总。 */
-import { allRows, listRows } from '@/data/local-store'
+import { listRows } from '@/data/local-store'
 import type { EntryRow } from '@/data/types'
+import { batchAnalyzeGrowth } from './growth-alert'
 
 interface DashboardData {
   date: string
@@ -50,7 +51,7 @@ export function generateDashboard(): DashboardData {
     if (!controlledPestCodes.has(pestCode)) uncontrolledPests++
   }
 
-  // 生长数据异常（通过growth-alert逻辑估算）
+  // 生长数据异常：与生长监测列表共用「剔除已撤回误录」的预警口径
   const growthWarnings = detectGrowthWarnings()
 
   // 认养到期
@@ -90,30 +91,7 @@ export function generateDashboard(): DashboardData {
 }
 
 function detectGrowthWarnings(): number {
-  let warnings = 0
-  const growth = listRows('growth')
-  const treeGroups: Record<string, EntryRow[]> = {}
-  for (const g of growth) {
-    const code = String(g['树木编号'])
-    if (!treeGroups[code]) treeGroups[code] = []
-    treeGroups[code].push(g)
-  }
-  for (const [, records] of Object.entries(treeGroups)) {
-    if (records.length >= 2) {
-      records.sort((a, b) => String(a['测量日期']).localeCompare(String(b['测量日期'])))
-      const first = records[0]
-      const last = records[records.length - 1]
-      const firstHeight = parseFloat(String(first['树高'] ?? '0'))
-      const lastHeight = parseFloat(String(last['树高'] ?? '0'))
-      const yearsDiff = Math.max(
-        (new Date(String(last['测量日期'])).getTime() - new Date(String(first['测量日期'])).getTime()) /
-          (365 * 86400000),
-        0.5,
-      )
-      if (yearsDiff > 0 && (lastHeight - firstHeight) / yearsDiff < 0.05) {
-        warnings++
-      }
-    }
-  }
-  return warnings
+  // 统一走 growth-alert：已撤回的 4 米误录不再产生预警，
+  // 只剩一次有效测量的树计入「待补信息」提醒。
+  return batchAnalyzeGrowth().length
 }
